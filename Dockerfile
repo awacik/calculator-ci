@@ -1,7 +1,6 @@
 FROM maven:3.10.2-eclipse-temurin-17 AS builder
 WORKDIR /build
 COPY pom.xml .
-COPY src ./src
 RUN mvn --batch-mode dependency:go-offline
 COPY src ./src
 RUN mvn --batch-mode clean package -DskipTests
